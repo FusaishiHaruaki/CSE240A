@@ -13,9 +13,9 @@
 //
 // TODO:Student Information
 //
-const char *studentName = "NAME";
-const char *studentID   = "PID";
-const char *email       = "EMAIL";
+const char *studentName = "Shirley Bian, Michelle Huang";
+const char *studentID   = "A17352505, A16800242";
+const char *email       = "y1bian@ucsd.edu, leh003@ucsd.edu";
 
 //------------------------------------//
 //      Predictor Configuration       //
@@ -65,10 +65,10 @@ static uint8_t   t_gpred, t_lpred; // remembered from make_prediction
 //   tagged : 4 x 1024 x (3 ctr+8 tag+2 u)= 53,248 bits
 //   hist   : 64 bits
 //   total  : ~61.5 Kbits  (< 64K + 256)
-#define TAGE_NT        4
-#define TAGE_BASE_BITS 12
-#define TAGE_IDX_BITS  10
-#define TAGE_TAG_BITS  8
+#define TAGE_NT        5
+#define TAGE_BASE_BITS 13
+#define TAGE_IDX_BITS  9
+#define TAGE_TAG_BITS  10
 #define TAGE_RESET_PERIOD (1u << 18)
 
 typedef struct {
@@ -77,7 +77,7 @@ typedef struct {
   uint16_t tag;
 } TageEntry;
 
-static const int tage_len[TAGE_NT] = { 5, 12, 27, 60 };
+static const int tage_len[TAGE_NT] = { 5, 10, 20, 40, 62 };
 
 static uint8_t   *tage_base;
 static TageEntry *tage_tab[TAGE_NT];
