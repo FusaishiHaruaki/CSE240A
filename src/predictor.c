@@ -61,10 +61,11 @@ static uint8_t   t_gpred, t_lpred; // remembered from make_prediction
 
 // ---------------- TAGE (custom) ----------------
 // Budget estimate:
-//   base   : 4096  x 2b                  =  8,192 bits
-//   tagged : 4 x 1024 x (3 ctr+8 tag+2 u)= 53,248 bits
+//   base   : 8192 x 2 = 16,384 bits
+//   tagged : 5 x 512 x (3 + 10 + 2) = 38,400 bits
 //   hist   : 64 bits
-//   total  : ~61.5 Kbits  (< 64K + 256)
+//   decay counter : 18 bits
+//   total  : 54,866 bits (< 65,792 bits)
 #define TAGE_NT        5
 #define TAGE_BASE_BITS 13
 #define TAGE_IDX_BITS  9
